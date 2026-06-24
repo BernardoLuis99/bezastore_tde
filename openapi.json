@@ -1,0 +1,156 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "E-commerce URI API",
+    "version": "1.0.0",
+    "description": "API REST para simulação de e-commerce do Trabalho Individual de Programação Web."
+  },
+  "servers": [
+    { "url": "http://localhost:3000" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "basicAdmin": { "type": "http", "scheme": "basic" },
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "ProductInput": {
+        "type": "object",
+        "required": ["name", "category", "description", "price"],
+        "properties": {
+          "name": { "type": "string", "example": "Wastegate 50mm" },
+          "category": { "type": "string", "example": "performance" },
+          "description": { "type": "string", "example": "Wastegate externa para controle de pressao em projetos turbo." },
+          "price": { "type": "number", "example": 899.9 },
+          "stock": { "type": "integer", "example": 8 },
+          "image": { "type": "string", "example": "/assets/img/default.svg" },
+          "color": { "type": "string", "example": "Preto" },
+          "size": { "type": "string", "example": "50 mm" },
+          "weight": { "type": "string", "example": "1.2 kg" }
+        }
+      },
+      "CartRequest": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "productId": { "type": "integer", "example": 1 },
+                "qty": { "type": "integer", "example": 2 }
+              }
+            }
+          },
+          "couponCode": { "type": "string", "example": "URI10" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Verifica se a API está funcionando",
+        "responses": { "200": { "description": "Serviço funcionando" } }
+      }
+    },
+    "/search": {
+      "get": {
+        "summary": "Busca/listagem de produtos",
+        "parameters": [
+          { "name": "query", "in": "query", "schema": { "type": "string" } },
+          { "name": "cat", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50 } }
+        ],
+        "responses": { "200": { "description": "Lista paginada de produtos" }, "400": { "description": "Parâmetros inválidos" } }
+      }
+    },
+    "/product/{id}": {
+      "get": {
+        "summary": "Detalhe de produto",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Produto encontrado" }, "404": { "description": "Produto não encontrado" } }
+      },
+      "put": {
+        "summary": "Edita produto por ID com Basic Auth",
+        "security": [{ "basicAdmin": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductInput" } } } },
+        "responses": { "200": { "description": "Produto atualizado" }, "400": { "description": "Erro de validação" }, "401": { "description": "Não autorizado" }, "404": { "description": "Produto não encontrado" } }
+      },
+      "delete": {
+        "summary": "Deleta produto por ID",
+        "security": [{ "basicAdmin": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Produto deletado" }, "401": { "description": "Não autorizado" }, "404": { "description": "Produto não encontrado" } }
+      }
+    },
+    "/products": {
+      "post": {
+        "summary": "Cadastra produto com Basic Auth",
+        "security": [{ "basicAdmin": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductInput" } } } },
+        "responses": { "201": { "description": "Produto criado" }, "400": { "description": "Erro de validação" }, "401": { "description": "Não autorizado" } }
+      }
+    },
+    "/cart": {
+      "post": {
+        "summary": "Calcula carrinho anônimo",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CartRequest" } } } },
+        "responses": { "200": { "description": "Resumo do carrinho" } }
+      },
+      "get": {
+        "summary": "Retorna carrinho persistido do usuário autenticado",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Carrinho persistido" }, "401": { "description": "Token obrigatório" } }
+      }
+    },
+    "/register": {
+      "post": {
+        "summary": "Cadastro de cliente",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "name": { "type": "string" }, "email": { "type": "string" }, "password": { "type": "string" } } } } }
+        },
+        "responses": { "201": { "description": "Usuário cadastrado" } }
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "Login do cliente",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "email": { "type": "string" }, "password": { "type": "string" } } } } }
+        },
+        "responses": { "200": { "description": "Login realizado" }, "401": { "description": "Credenciais inválidas" } }
+      }
+    },
+    "/cart/items": {
+      "put": {
+        "summary": "Adiciona ou atualiza item no carrinho persistido",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "type": "object", "properties": { "productId": { "type": "integer" }, "qty": { "type": "integer" } } } } }
+        },
+        "responses": { "200": { "description": "Item atualizado" }, "401": { "description": "Token obrigatório" } }
+      }
+    },
+    "/cart/items/{productId}": {
+      "put": {
+        "summary": "Altera quantidade de um produto do carrinho persistido",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "qty": { "type": "integer" } } } } } },
+        "responses": { "200": { "description": "Quantidade atualizada" } }
+      },
+      "delete": {
+        "summary": "Remove item do carrinho persistido",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "productId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Item removido" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezaStore URI | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="admin">
+  <div class="topbar"><div class="container"><span>Area administrativa protegida</span><span>Senha solicitada a cada acesso</span></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">P</span><span>BezaStore</span></a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/busca">Produtos</a><a class="active" href="/admin">Admin</a><a href="/api-docs">Swagger</a></nav>
+      <div class="actions"><a class="login-pill" href="/login">Login</a><a class="cart-pill" href="/carrinho">Carrinho <strong id="cartCount">0</strong></a></div>
+    </div>
+  </header>
+  <section class="admin-lock" id="adminLock">
+    <form class="card form-stack admin-lock-card" id="adminAccessForm">
+      <h1>Administracao de produtos</h1>
+      <p class="muted">Digite a senha administrativa para cadastrar, editar e excluir produtos.</p>
+      <div class="field">
+        <label>Senha admin</label>
+        <input class="input" id="adminAccessPassword" type="password" autocomplete="off" autofocus>
+      </div>
+      <button class="btn btn-primary" type="submit">Entrar</button>
+      <p class="admin-lock-error" id="adminAccessError"></p>
+    </form>
+  </section>
+  <main class="container" id="adminContent" hidden>
+    <section class="page-title"><h1>Administração de produtos</h1><p>Cadastro, edição e exclusão consomem rotas autenticadas com Basic Auth.</p></section>
+    <section class="admin-grid">
+      <form class="card form-stack" id="productForm">
+        <h2 id="productFormTitle">Novo produto</h2>
+        <input type="hidden" id="editingProductId">
+        <input type="hidden" id="adminEmail" value="admin@uri.com">
+        <input type="hidden" id="adminPassword">
+        <div class="field"><label>Nome</label><input class="input" id="pName" required placeholder="Ex.: Wastegate 50mm"></div>
+        <div class="field"><label>Categoria</label><input class="input" id="pCategory" required placeholder="acessorios"></div>
+        <div class="field"><label>Descrição</label><textarea class="textarea" id="pDescription" required></textarea></div>
+        <div class="field"><label>Preço</label><input class="input" id="pPrice" type="number" step="0.01" required></div>
+        <div class="field"><label>Estoque</label><input class="input" id="pStock" type="number" value="10"></div>
+        <div class="field"><label>Imagem</label><input class="input" id="pImage" value="/assets/img/default.svg"></div>
+        <div class="field"><label>Cor</label><input class="input" id="pColor" placeholder="Preto"></div>
+        <div class="field"><label>Tamanho</label><input class="input" id="pSize" placeholder="Único"></div>
+        <div class="field"><label>Peso</label><input class="input" id="pWeight" placeholder="300 g"></div>
+        <button class="btn btn-primary" id="submitProductBtn" type="submit">Cadastrar produto</button>
+        <button class="btn btn-light" id="cancelEditBtn" type="button" hidden>Cancelar edição</button>
+      </form>
+      <div class="card">
+        <div class="section-head"><div><h2>Produtos cadastrados</h2><p>Listagem vinda do banco SQLite.</p></div><button class="btn btn-light" id="reloadProducts">Atualizar</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Produto</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody id="adminProducts"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

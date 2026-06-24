@@ -1,0 +1,26 @@
+{
+  "name": "ecommerce-uri-zero",
+  "version": "1.0.0",
+  "description": "Simulação de e-commerce para Trabalho Individual de Programação Web URI 2026/1.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["ecommerce", "express", "sqlite", "uri", "programacao-web"],
+  "author": "Gabriel Pietroski",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

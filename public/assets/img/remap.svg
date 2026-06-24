@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="480" rx="38" fill="#f8fafc"/>
+  <circle cx="590" cy="90" r="110" fill="#16a34a" opacity=".14"/>
+  <circle cx="126" cy="390" r="122" fill="#2563eb" opacity=".12"/>
+  <rect x="88" y="68" width="544" height="344" rx="34" fill="url(#bg)"/>
+  <rect x="190" y="120" width="340" height="206" rx="22" fill="#0f172a" stroke="#dbeafe" stroke-width="10"/>
+  <rect x="218" y="150" width="284" height="126" rx="12" fill="#020617"/>
+  <path d="M242 238c42-64 86 26 124-30 42-62 74 16 112-44" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M244 204h236M244 174h70M244 260h128" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  <rect x="304" y="326" width="112" height="22" rx="8" fill="#cbd5e1"/>
+  <rect x="264" y="348" width="192" height="24" rx="10" fill="#e2e8f0"/>
+  <text x="360" y="408" text-anchor="middle" font-size="42" font-weight="800" fill="white" font-family="Arial, sans-serif">Remap</text>
+</svg>

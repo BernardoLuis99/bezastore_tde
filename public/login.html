@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezaStore URI | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="login">
+  <div class="topbar"><div class="container"><span>👤 Bônus: login e cadastro com senha criptografada</span><span>JWT salvo no navegador</span></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">P</span><span>BezaStore</span></a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/busca">Produtos</a><a href="/admin">Admin</a><a href="/api-docs">Swagger</a></nav>
+      <div class="actions"><a class="login-pill active" href="/login">Login</a><a class="cart-pill" href="/carrinho">Carrinho <strong id="cartCount">0</strong></a></div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-title"><h1>Conta do cliente</h1><p>Teste as rotas <code>POST /login</code> e <code>POST /register</code>.</p></section>
+    <section class="admin-grid">
+      <form class="card form-stack" id="loginForm"><h2>Entrar</h2><div class="field"><label>E-mail</label><input class="input" id="loginEmail" value="admin@uri.com"></div><div class="field"><label>Senha</label><input class="input" id="loginPassword" type="password" value="6388"></div><button class="btn btn-primary">Fazer login</button><button class="btn btn-light" type="button" id="logoutBtn">Sair da conta</button></form>
+      <form class="card form-stack" id="registerForm"><h2>Criar conta</h2><div class="field"><label>Nome</label><input class="input" id="registerName" placeholder="Seu nome"></div><div class="field"><label>E-mail</label><input class="input" id="registerEmail" placeholder="email@exemplo.com"></div><div class="field"><label>Senha</label><input class="input" id="registerPassword" type="password" placeholder="mínimo 6 caracteres"></div><button class="btn btn-accent">Cadastrar</button><div id="userBox" class="muted"></div></form>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

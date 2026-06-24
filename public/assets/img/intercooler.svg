@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="480" rx="38" fill="#f8fafc"/>
+  <circle cx="590" cy="90" r="110" fill="#06b6d4" opacity=".15"/>
+  <circle cx="126" cy="390" r="122" fill="#f97316" opacity=".12"/>
+  <rect x="88" y="68" width="544" height="344" rx="34" fill="url(#bg)"/>
+  <rect x="174" y="160" width="372" height="132" rx="22" fill="#cbd5e1" stroke="#f8fafc" stroke-width="10"/>
+  <rect x="124" y="190" width="74" height="72" rx="18" fill="#e2e8f0" stroke="#f8fafc" stroke-width="8"/>
+  <rect x="522" y="190" width="74" height="72" rx="18" fill="#e2e8f0" stroke="#f8fafc" stroke-width="8"/>
+  <path d="M214 184h292M214 210h292M214 236h292M214 262h292" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M238 166v120M280 166v120M322 166v120M364 166v120M406 166v120M448 166v120" stroke="#f8fafc" stroke-width="6" opacity=".9"/>
+  <text x="360" y="356" text-anchor="middle" font-size="42" font-weight="800" fill="white" font-family="Arial, sans-serif">Intercooler</text>
+</svg>

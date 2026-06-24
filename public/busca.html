@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezaStore URI | Busca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="search">
+  <div class="topbar"><div class="container"><span>🔎 Busca por nome, descrição e atributos</span><span>Paginação e filtros via API</span></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">P</span><span>BezaStore</span></a>
+      <nav class="nav-links"><a href="/">Home</a><a class="active" href="/busca">Produtos</a><a href="/admin">Admin</a><a href="/api-docs">Swagger</a></nav>
+      <div class="actions"><a class="login-pill" href="/login">Login</a><a class="cart-pill" href="/carrinho">Carrinho <strong id="cartCount">0</strong></a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title"><h1>Lista de produtos</h1><p>Use os filtros para testar a rota <code>GET /search?query=&cat=&page=&limit=</code>.</p></section>
+    <section class="layout-search">
+      <aside class="card">
+        <form class="form-stack" id="searchForm">
+          <div class="field"><label for="queryInput">Pesquisa</label><input class="input" id="queryInput" placeholder="Ex.: turbina"></div>
+          <div class="field"><label for="categoryInput">Categoria</label><select class="select" id="categoryInput"><option value="">Todas</option><option value="performance">Performance</option><option value="escapamento">Escapamento</option><option value="servicos">Servicos</option><option value="admissao">Admissao</option><option value="arrefecimento">Arrefecimento</option><option value="suspensao">Suspensao</option><option value="freios">Freios</option></select></div>
+          <div class="field"><label for="limitInput">Itens por página</label><select class="select" id="limitInput"><option>4</option><option selected>8</option><option>12</option></select></div>
+          <button class="btn btn-primary" type="submit">Aplicar filtros</button>
+        </form>
+      </aside>
+      <div>
+        <div class="section-head"><div><h2 id="resultTitle">Resultados</h2><p id="resultInfo">Carregando...</p></div><div><button class="btn btn-light" id="prevPage">Anterior</button> <button class="btn btn-light" id="nextPage">Próxima</button></div></div>
+        <div class="grid products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>

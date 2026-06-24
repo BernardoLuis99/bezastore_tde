@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezaStore URI | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="home">
+  <div class="topbar"><div class="container"><span>🚚 Frete grátis acima de R$ 200</span><span>Cupom de teste: <strong>URI10</strong></span></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">P</span><span>BezaStore</span></a>
+      <nav class="nav-links">
+        <a class="active" href="/">Home</a>
+        <a href="/busca">Produtos</a>
+        <a href="/admin">Admin</a>
+        <a href="/api-docs">Swagger</a>
+      </nav>
+      <div class="actions">
+        <a class="login-pill" href="/login">Login</a>
+        <a class="cart-pill" href="/carrinho">Carrinho <strong id="cartCount">0</strong></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-card">
+        <div>
+          <h1>Performance automotiva em poucos cliques.</h1>
+          <p>Loja de peças e serviços para preparação: turbina, downpipe, remap, admissão, suspensão, freios e escapamento.</p>
+          <form class="search-line" id="homeSearchForm">
+            <input id="homeSearchInput" placeholder="Buscar turbina, downpipe, remap...">
+            <button class="btn btn-accent" type="submit">Buscar</button>
+          </form>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-badge"><span>Projeto URI</span><strong>2026/1</strong><small>Node.js + Express + SQLite</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><h2>Produtos em destaque</h2><p>Quatro produtos carregados pela API <code>/search</code>.</p></div>
+          <a class="btn btn-light" href="/busca">Ver todos</a>
+        </div>
+        <div class="grid products-grid" id="featuredProducts"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h3>BezaStore URI</h3><p>Aplicação acadêmica com vitrine automotiva, carrinho, rotas REST, banco SQLite e painel administrativo.</p></div>
+      <div><h3>Fluxo</h3><p>Home → Busca → Detalhe → Carrinho</p></div>
+      <div><h3>API</h3><p>Documentação disponível em /api-docs.</p></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>

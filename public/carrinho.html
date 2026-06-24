@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezaStore URI | Carrinho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="cart">
+  <div class="topbar"><div class="container"><span>🛒 Carrinho no LocalStorage + resumo pela API</span><span>Frete: grátis acima de R$ 200</span></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">P</span><span>BezaStore</span></a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/busca">Produtos</a><a href="/admin">Admin</a><a href="/api-docs">Swagger</a></nav>
+      <div class="actions"><a class="login-pill" href="/login">Login</a><a class="cart-pill active" href="/carrinho">Carrinho <strong id="cartCount">0</strong></a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title"><h1>Sacola de compras</h1><p>Os itens ficam no navegador e a API recalcula preço, frete, desconto e total.</p></section>
+    <section class="cart-layout">
+      <div class="card"><h2>Itens</h2><div id="cartItems"></div></div>
+      <aside class="card">
+        <h2>Resumo</h2>
+        <div class="field"><label for="couponInput">Cupom</label><input class="input" id="couponInput" placeholder="URI10"></div>
+        <button class="btn btn-light btn-block" id="applyCoupon">Aplicar cupom</button>
+        <div id="cartSummary" style="margin-top:1rem"></div>
+        <button class="btn btn-primary btn-block" style="margin-top:1rem">Finalizar compra</button>
+        <button class="btn btn-light btn-block" id="saveLoggedCart" style="margin-top:.7rem">Salvar na conta logada</button>
+      </aside>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/cart.js"></script>
+</body>
+</html>

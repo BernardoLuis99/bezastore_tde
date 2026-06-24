@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezaStore URI | Produto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="product">
+  <div class="topbar"><div class="container"><span>📦 Produto carregado pela rota GET /product/:id</span><span>Dados sempre atualizados pelo banco</span></div></div>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">P</span><span>BezaStore</span></a>
+      <nav class="nav-links"><a href="/">Home</a><a href="/busca">Produtos</a><a href="/admin">Admin</a><a href="/api-docs">Swagger</a></nav>
+      <div class="actions"><a class="login-pill" href="/login">Login</a><a class="cart-pill" href="/carrinho">Carrinho <strong id="cartCount">0</strong></a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title"><p><a href="/busca">← Voltar para produtos</a></p></section>
+    <section class="product-detail" id="productDetail"></section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/product.js"></script>
+</body>
+</html>

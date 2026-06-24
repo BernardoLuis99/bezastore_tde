@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="pipe" x1="0" x2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset=".5" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="480" rx="38" fill="#f8fafc"/>
+  <circle cx="584" cy="92" r="112" fill="#f97316" opacity=".16"/>
+  <circle cx="126" cy="388" r="122" fill="#2563eb" opacity=".12"/>
+  <rect x="88" y="68" width="544" height="344" rx="34" fill="url(#bg)"/>
+  <path d="M214 130h130c64 0 96 32 96 88v58c0 42 26 66 72 66h48" fill="none" stroke="url(#pipe)" stroke-width="50" stroke-linecap="round"/>
+  <path d="M214 130h130c64 0 96 32 96 88v58c0 42 26 66 72 66h48" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" opacity=".38"/>
+  <rect x="158" y="98" width="82" height="64" rx="14" fill="#e2e8f0" stroke="#f8fafc" stroke-width="8"/>
+  <circle cx="184" cy="130" r="8" fill="#0f172a"/>
+  <circle cx="214" cy="130" r="8" fill="#0f172a"/>
+  <rect x="528" y="310" width="86" height="64" rx="16" fill="#e2e8f0" stroke="#f8fafc" stroke-width="8"/>
+  <text x="360" y="356" text-anchor="middle" font-size="42" font-weight="800" fill="white" font-family="Arial, sans-serif">Downpipe</text>
+</svg>
