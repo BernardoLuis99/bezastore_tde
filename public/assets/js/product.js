@@ -10,7 +10,7 @@ async function loadProduct() {
   try {
     const response = await apiFetch(`/product/${id}`);
     const p = response.data;
-    document.title = `BezaStore | ${p.name}`;
+    document.title = `BezaStore TDE | ${p.name}`;
     box.innerHTML = `
       <div class="detail-image"><img src="${p.image}" alt="${p.name}"></div>
       <div class="detail-info card">

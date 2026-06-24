@@ -1,4 +1,4 @@
-# BezaStore URI — Simulação de E-commerce
+# BezaStore TDE — Simulação de E-commerce
 
 Projeto desenvolvido do zero para o Trabalho Individual de Programação Web — URI 2026/1.
 
@@ -72,7 +72,7 @@ PORT=3000
 ## 5. Estrutura de pastas
 
 ```text
-ecommerce_uri_zero/
+bezastore_tde/
 ├── server.js
 ├── package.json
 ├── openapi.json
